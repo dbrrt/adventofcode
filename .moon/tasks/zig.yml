@@ -1,0 +1,59 @@
+$schema: '../cache/schemas/tasks.json'
+
+# Inherited by Zig years (tag `zig`). Zig is the proto shim pinned in .prototools.
+inheritedBy:
+  tags:
+    or:
+      - zig
+
+fileGroups:
+  sources:
+    - 'd*/**/*'
+    - '*.zig'
+  configs:
+    - '/shared/solve.zig'
+    - '/.prototools'
+
+implicitInputs:
+  - '/shared/solve.zig'
+  - '/.prototools'
+
+tasks:
+  solve:
+    description: 'Run one day. moon run aoc-2026:solve -- 7'
+    command: zig
+    args:
+      - run
+      - '$workspaceRoot/shared/solve.zig'
+      - --
+    inputs:
+      - group://sources
+      - group://configs
+    options:
+      cache: false
+
+  all:
+    description: Run every day in this year that has a solution.
+    command: zig
+    args:
+      - run
+      - '$workspaceRoot/shared/solve.zig'
+      - --
+      - --all
+    inputs:
+      - group://sources
+      - group://configs
+    options:
+      cache: false
+
+  typecheck:
+    description: Typecheck every solution.zig in this year.
+    command: zig
+    args:
+      - run
+      - '$workspaceRoot/shared/solve.zig'
+      - --
+      - --check
+    inputs:
+      - group://sources
+      - group://configs

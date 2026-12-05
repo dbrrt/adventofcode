@@ -1,0 +1,23 @@
+$schema: './cache/schemas/workspace.json'
+
+# Years are discovered from their moon.yml. 2025 is Bun and 2026 is Zig.
+# Runners live in the adventofcode project (shared/).
+projects:
+  globs:
+    - '20*/moon.yml'
+  sources:
+    adventofcode: shared
+
+defaultProject: aoc-2025
+
+generator:
+  templates:
+    - '.moon/templates'
+
+versionConstraint: '>=2.6.8'
+
+telemetry: false
+
+vcs:
+  defaultBranch: main
+  provider: github

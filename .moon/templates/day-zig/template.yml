@@ -1,0 +1,15 @@
+$schema: '../../cache/schemas/template.json'
+
+title: Zig day
+description: Scaffold a Zig day folder (solution.zig and input.txt) inside a year.
+destination: '/{{ year }}/d{{ day }}'
+
+variables:
+  year:
+    type: string
+    required: true
+    prompt: Year folder
+  day:
+    type: string
+    required: true
+    prompt: 'Day as two digits, 01-25'

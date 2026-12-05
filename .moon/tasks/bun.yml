@@ -1,0 +1,64 @@
+$schema: '../cache/schemas/tasks.json'
+
+# Inherited by Bun years (tag `bun`).
+inheritedBy:
+  tags:
+    or:
+      - bun
+
+fileGroups:
+  sources:
+    - 'd*/**/*'
+    - '*.ts'
+    - 'tsconfig.json'
+  configs:
+    - 'package.json'
+    - 'tsconfig.json'
+    - '/shared/tsconfig.options.json'
+    - '/package.json'
+    - '/bun.lock'
+    - '/shared/solve.ts'
+
+implicitInputs:
+  - 'package.json'
+  - '/package.json'
+  - '/bun.lock'
+  - '/shared/tsconfig.options.json'
+
+tasks:
+  solve:
+    description: 'Run one day. moon run aoc-2025:solve -- 7'
+    command: bun
+    args:
+      - '$workspaceRoot/shared/solve.ts'
+    inputs:
+      - group://sources
+      - group://configs
+    options:
+      cache: false
+
+  all:
+    description: Run every day in this year that has a solution.
+    command: bun
+    args:
+      - '$workspaceRoot/shared/solve.ts'
+      - '--all'
+    inputs:
+      - group://sources
+      - group://configs
+    options:
+      cache: false
+
+  typecheck:
+    description: Typecheck this year with tsc.
+    command: bun
+    args:
+      - x
+      - tsc
+      - --noEmit
+      - --pretty
+      - --project
+      - tsconfig.json
+    inputs:
+      - group://sources
+      - group://configs

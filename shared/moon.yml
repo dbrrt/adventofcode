@@ -1,0 +1,45 @@
+$schema: '../.moon/cache/schemas/project.json'
+
+language: typescript
+layer: tool
+stack: backend
+
+project:
+  title: adventofcode
+  description: Runners for the Bun and Zig years.
+
+toolchains:
+  default:
+    - javascript
+    - bun
+
+tasks:
+  typecheck:
+    description: Typecheck the shared runners.
+    deps:
+      - '~:typecheck-zig'
+    command: bun
+    args:
+      - x
+      - tsc
+      - --noEmit
+      - --pretty
+      - --project
+      - tsconfig.json
+    inputs:
+      - solve.ts
+      - tsconfig.json
+      - tsconfig.options.json
+      - /package.json
+      - /bun.lock
+
+  typecheck-zig:
+    description: Typecheck the Zig runner.
+    command: zig
+    args:
+      - build-exe
+      - -fno-emit-bin
+      - solve.zig
+    inputs:
+      - solve.zig
+      - /.prototools

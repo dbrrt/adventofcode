@@ -1,0 +1,9 @@
+$schema: './cache/schemas/toolchains.json'
+
+javascript:
+  packageManager: bun
+  inferTasksFromScripts: false
+
+# Bun is the toolchain for 2025 and the shared TypeScript runner.
+# Zig is not a moon toolchain; 2026 calls the `zig` shim pinned in .prototools.
+bun: {}

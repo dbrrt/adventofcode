@@ -1,15 +1,8 @@
 # 2025
 
-To install dependencies:
-
 ```bash
-bun install
+moon run aoc-2025:solve -- 1
+moon run aoc-2025:all
 ```
 
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.2.11. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+Bun. Each day is `dNN/solution.ts`. `input.txt` is passed on stdin.

@@ -1,0 +1,12 @@
+node_modules/
+.moon/cache/
+.moon/docker/
+dist/
+lib/
+*.tsbuildinfo
+.zig-cache/
+zig-cache/
+zig-out/
+.DS_Store
+.env
+.envrc

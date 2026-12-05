@@ -1,0 +1,16 @@
+$schema: '../.moon/cache/schemas/project.json'
+
+# Folder is the calendar year. Project ids must start with a letter.
+id: aoc-2026
+
+language: zig
+layer: application
+stack: backend
+
+tags:
+  - aoc
+  - zig
+
+project:
+  title: '2026'
+  description: Advent of Code 2026.

@@ -1,0 +1,11 @@
+$schema: '../../cache/schemas/template.json'
+
+title: Zig year
+description: Scaffold a Zig Advent of Code year as a moon project.
+destination: '/{{ year }}'
+
+variables:
+  year:
+    type: string
+    required: true
+    prompt: 'Calendar year, for example 2026'
